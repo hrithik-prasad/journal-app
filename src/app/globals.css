@@ -1,26 +1,166 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* App chrome colors (shadcn) */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Journal color tokens */
+  --color-journal-bg: var(--journal-bg);
+  --color-journal-text: var(--journal-text);
+  --color-journal-accent1: var(--journal-accent1);
+  --color-journal-accent2: var(--journal-accent2);
+  --color-journal-lines: var(--journal-lines);
+  --color-journal-muted: var(--journal-muted);
+
+  /* Font families */
+  --font-sans: var(--font-montserrat);
   --font-mono: var(--font-geist-mono);
+  --font-journal-display: var(--font-playfair);
+  --font-journal-section: var(--font-montserrat);
+  --font-journal-prompt: var(--font-lora);
+  --font-journal-script: var(--font-great-vibes);
+
+  /* Spacing tokens */
+  --spacing-journal-xs: 0.25rem;
+  --spacing-journal-sm: 0.5rem;
+  --spacing-journal-md: 1rem;
+  --spacing-journal-lg: 1.5rem;
+  --spacing-journal-xl: 2rem;
+  --spacing-journal-2xl: 3rem;
+  --spacing-journal-3xl: 4rem;
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* App chrome: journal-inspired editorial aesthetic */
+:root {
+  --radius: 0.625rem;
+
+  /* Warm parchment tones for app shell */
+  --background: #faf7f2;
+  --foreground: #2d2520;
+  --card: #ffffff;
+  --card-foreground: #2d2520;
+  --popover: #ffffff;
+  --popover-foreground: #2d2520;
+  --primary: #c9a84c;
+  --primary-foreground: #ffffff;
+  --secondary: #f0ebe3;
+  --secondary-foreground: #2d2520;
+  --muted: #f0ebe3;
+  --muted-foreground: #8a7e72;
+  --accent: #f0ebe3;
+  --accent-foreground: #2d2520;
+  --destructive: #c44b3f;
+  --border: #e5ddd3;
+  --input: #e5ddd3;
+  --ring: #c9a84c;
+  --chart-1: #c9a84c;
+  --chart-2: #8b7355;
+  --chart-3: #a3845c;
+  --chart-4: #d4b96a;
+  --chart-5: #6b5b4a;
+  --sidebar: #f5f0e8;
+  --sidebar-foreground: #2d2520;
+  --sidebar-primary: #c9a84c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f0ebe3;
+  --sidebar-accent-foreground: #2d2520;
+  --sidebar-border: #e5ddd3;
+  --sidebar-ring: #c9a84c;
+
+  /* Default journal collection: botanical-noir */
+  --journal-bg: #fefcf8;
+  --journal-text: #1a1a1a;
+  --journal-accent1: #2d4a3e;
+  --journal-accent2: #8b6f4e;
+  --journal-lines: #d4cfc7;
+  --journal-muted: #a89f91;
+}
+
+/* Journal color collections */
+[data-collection="botanical-noir"] {
+  --journal-bg: #fefcf8;
+  --journal-text: #1a1a1a;
+  --journal-accent1: #2d4a3e;
+  --journal-accent2: #8b6f4e;
+  --journal-lines: #d4cfc7;
+  --journal-muted: #a89f91;
+}
+
+[data-collection="soft-serene"] {
+  --journal-bg: #faf8fc;
+  --journal-text: #2e2a3b;
+  --journal-accent1: #9b8bb4;
+  --journal-accent2: #c4a882;
+  --journal-lines: #e0dae8;
+  --journal-muted: #b0a8be;
+}
+
+[data-collection="modern-minimal"] {
+  --journal-bg: #ffffff;
+  --journal-text: #111111;
+  --journal-accent1: #333333;
+  --journal-accent2: #888888;
+  --journal-lines: #e5e5e5;
+  --journal-muted: #999999;
+}
+
+[data-collection="vintage-soul"] {
+  --journal-bg: #fdf6ec;
+  --journal-text: #3b2f1e;
+  --journal-accent1: #8b4513;
+  --journal-accent2: #cd853f;
+  --journal-lines: #dccfb8;
+  --journal-muted: #a0926f;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+  }
 }

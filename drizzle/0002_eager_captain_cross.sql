@@ -1,0 +1,1 @@
+ALTER TABLE `journal_pages` ADD `repeat_count` integer DEFAULT 1 NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE `journal_pages` ADD `canvas_data` text;

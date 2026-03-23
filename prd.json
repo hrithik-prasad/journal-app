@@ -1,0 +1,591 @@
+{
+  "project": "Musk Journal",
+  "branchName": "ralph/journal-canva",
+  "description": "Journal Canva \u2014 Full Canva-style visual design suite for creating printable journals with freeform canvas editing, drag-drop elements, and PDF export",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Add canvas_data column to journal_pages table",
+      "description": "As a developer, I need to store canvas element trees in the database so the canvas editor can persist page designs.",
+      "acceptanceCriteria": [
+        "Add canvas_data TEXT column to journal_pages table in src/db/schema.ts",
+        "Column is nullable (existing rows keep null, new rows populate it)",
+        "Generate migration with npx drizzle-kit generate",
+        "Existing customizations column remains unchanged",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-002",
+      "title": "Create canvas element type system",
+      "description": "As a developer, I need TypeScript types for all canvas elements so the entire editor is type-safe.",
+      "acceptanceCriteria": [
+        "Create src/lib/canvas-types.ts with all element types",
+        "Base type CanvasElementBase: id, type, x, y, width, height, rotation, zIndex, locked, opacity",
+        "TextElement extends base with: text, fontFamily, fontSize, fontWeight, fontStyle, textDecoration, fill, align, lineHeight",
+        "WritingLinesElement extends base with: lineCount, lineSpacing, lineColor, lineStyle (solid|dashed|dotted), lineThickness",
+        "ShapeElement extends base with: shapeType (rect|circle|ellipse|line|divider), fill, stroke, strokeWidth, cornerRadius",
+        "ImageElement extends base with: src, cropX, cropY, cropWidth, cropHeight, borderRadius, shadow",
+        "IconElement extends base with: iconId, iconName, fill",
+        "BackgroundElement extends base with: bgType (solid|gradient|pattern), bgColor, gradientColors, patternType",
+        "BorderElement extends base with: borderStyle (solid|double|dashed|ornamental), borderColor, borderWidth, margin",
+        "CanvasElement is discriminated union of all element types keyed on type field",
+        "PageCanvasState type: { id, elements: CanvasElement[], background: string | null }",
+        "JournalCanvasState type: { pages: PageCanvasState[], activePageIndex: number, selectedElementIds: string[] }",
+        "Factory function createDefaultElement(type) returns a new element with sensible defaults and nanoid id",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-003",
+      "title": "Canvas state reducer",
+      "description": "As a developer, I need a state management system for the canvas editor so all mutations are predictable and support undo/redo.",
+      "acceptanceCriteria": [
+        "Create src/lib/canvas-reducer.ts",
+        "CanvasAction union type with actions: ADD_ELEMENT, UPDATE_ELEMENT, MOVE_ELEMENT, RESIZE_ELEMENT, DELETE_ELEMENT, SET_ACTIVE_PAGE, SELECT_ELEMENT, DESELECT_ALL, REORDER_ELEMENTS, SET_PAGE_BACKGROUND, UNDO, REDO",
+        "canvasReducer function handles all actions immutably",
+        "History tracking: stores up to 50 snapshots per page as array of element arrays",
+        "UNDO pops from history, pushes current to redo stack",
+        "REDO pops from redo stack, pushes current to history",
+        "Any mutating action (add, update, move, resize, delete) pushes snapshot to history and clears redo stack",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-004",
+      "title": "Basic Konva canvas rendering",
+      "description": "As a developer, I need a React component that renders a Konva Stage at the correct trim-size dimensions with zoom controls.",
+      "acceptanceCriteria": [
+        "Install konva and react-konva packages",
+        "Create src/components/canvas/journal-canvas.tsx client component",
+        "Renders Konva Stage + Layer at trim-size pixel dimensions (e.g. 1800x2700 for 6x9)",
+        "Canvas scales to fit viewport container while maintaining aspect ratio",
+        "Zoom controls: Fit, 50%, 75%, 100%, 150% via buttons",
+        "Scroll/pinch to zoom supported",
+        "White page rectangle rendered as canvas background",
+        "Gray workspace area outside the page bounds",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-005",
+      "title": "Canvas editor route and layout shell",
+      "description": "As a user, I want to open my journal in the canvas editor from the dashboard.",
+      "acceptanceCriteria": [
+        "Create route at src/app/journals/[slug]/canvas/page.tsx",
+        "Server component loads journal data by slug using existing getJournalBySlug action",
+        "Three-panel layout: left sidebar (200px), center (flex), right sidebar (280px)",
+        "Top toolbar bar (48px height) spans full width",
+        "Bottom status bar showing page count and trim size",
+        "Left sidebar shows placeholder text 'Pages' with page count",
+        "Right sidebar shows placeholder text 'Properties'",
+        "Center renders the JournalCanvas component with correct trim size",
+        "Minimum width 1024px \u2014 below that show 'Please use a desktop browser' message",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 5,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-006",
+      "title": "Render canvas elements as Konva shapes",
+      "description": "As a developer, I need to map CanvasElement types to Konva components so elements appear on the canvas.",
+      "acceptanceCriteria": [
+        "Create src/components/canvas/element-renderer.tsx",
+        "Maps TextElement to Konva Text component with all text properties",
+        "Maps ShapeElement rect to Konva Rect, circle to Konva Circle, line to Konva Line",
+        "Maps WritingLinesElement to a Konva Group containing N Konva Line elements spaced evenly",
+        "Maps ImageElement to Konva Image (loads from src URL)",
+        "Each rendered element has draggable prop and passes element id for selection",
+        "Unknown element types render nothing (no crash)",
+        "Typecheck passes"
+      ],
+      "priority": 6,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-007",
+      "title": "Element selection and move",
+      "description": "As a user, I want to click elements to select them and drag to reposition so I can lay out my journal page visually.",
+      "acceptanceCriteria": [
+        "Click an element to select it \u2014 shows Konva Transformer with 8 resize handles and rotation handle",
+        "Drag selected element to reposition it on the canvas",
+        "Click empty canvas area to deselect all",
+        "Delete/Backspace key removes selected element(s)",
+        "Shift+click to add/remove from multi-selection",
+        "Multi-selected elements show a bounding Transformer around the group",
+        "Selection dispatches SELECT_ELEMENT action, deselect dispatches DESELECT_ALL",
+        "Move dispatches MOVE_ELEMENT with new x,y coordinates on dragEnd",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 7,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-008",
+      "title": "Element resize and rotation",
+      "description": "As a user, I want to resize and rotate elements using handles so I have full spatial control.",
+      "acceptanceCriteria": [
+        "Drag Transformer resize handles to scale element width and height",
+        "Hold Shift while resizing to maintain aspect ratio",
+        "Drag rotation handle to rotate element (shows degree indicator)",
+        "Resize dispatches RESIZE_ELEMENT with new width, height, x, y",
+        "Rotation updates element rotation property",
+        "Minimum element size: 20x20 pixels",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 8,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-009",
+      "title": "Text element \u2014 add and inline edit",
+      "description": "As a user, I want to add text boxes and edit text directly on the canvas.",
+      "acceptanceCriteria": [
+        "Clicking 'Add Text' creates a new TextElement at page center with default text 'Double-click to edit'",
+        "Double-click a text element to enter inline editing mode using a contentEditable HTML overlay positioned over the Konva text",
+        "Overlay matches the text element's position, size, font, color, and alignment",
+        "Pressing Escape or clicking outside exits edit mode and commits text changes",
+        "Empty text (user deletes all content) removes the element",
+        "Text wraps within the text box width",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 9,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-010",
+      "title": "Text element \u2014 styling controls",
+      "description": "As a user, I want to style text with different fonts, sizes, colors, and formatting.",
+      "acceptanceCriteria": [
+        "When a text element is selected, a floating text toolbar appears above the element or in the properties panel",
+        "Font family dropdown showing JOURNAL_FONTS from config plus 5 common system fonts (Arial, Georgia, Times New Roman, Courier New, Verdana)",
+        "Font size input (8-200, default 24)",
+        "Bold, Italic, Underline toggle buttons",
+        "Text color picker (hex input + preset swatches from active collection)",
+        "Text alignment: left, center, right buttons",
+        "Line height control (0.8-3.0, default 1.2)",
+        "All changes dispatch UPDATE_ELEMENT and reflect immediately on canvas",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 10,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-011",
+      "title": "Writing lines element",
+      "description": "As a user, I want to add writing line groups to my journal pages for handwriting areas.",
+      "acceptanceCriteria": [
+        "Clicking 'Add Writing Lines' creates a WritingLinesElement at page center",
+        "Default: 10 lines, 36px spacing, #CCCCCC color, solid style, 1px thickness",
+        "Properties editable: line count (1-50), spacing (16-72px), color, style (solid/dashed/dotted), thickness (0.5-4px)",
+        "Resizing the element height adjusts line count to fill available space at configured spacing",
+        "Lines render as horizontal Konva Line elements within a Group",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 11,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-012",
+      "title": "Shape elements",
+      "description": "As a user, I want to add rectangles, circles, lines, and dividers to structure my journal pages.",
+      "acceptanceCriteria": [
+        "Shapes submenu in toolbar with options: Rectangle, Circle, Line, Divider",
+        "Rectangle: renders as Konva Rect with fill, stroke, strokeWidth, cornerRadius properties",
+        "Circle: renders as Konva Circle with fill, stroke, strokeWidth",
+        "Line: renders as Konva Line with two points, stroke color, strokeWidth, dash pattern",
+        "Divider: renders as horizontal Konva Line that spans default 80% of page width",
+        "All shapes support opacity property (0-1)",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 12,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-013",
+      "title": "Properties panel \u2014 context-sensitive",
+      "description": "As a user, I want a right sidebar that shows editable properties for whatever I have selected.",
+      "acceptanceCriteria": [
+        "Create src/components/canvas/properties-panel.tsx",
+        "No selection: shows page properties (background color picker, page margins input, grid toggle)",
+        "TextElement selected: shows font family, size, weight, style, color, alignment, line height",
+        "ShapeElement selected: shows fill color, stroke color, stroke width, corner radius (rect only), opacity",
+        "WritingLinesElement selected: shows line count, spacing, color, style dropdown, thickness",
+        "ImageElement selected: shows opacity slider, border radius, shadow toggle",
+        "Multiple selected: shows only position (x, y) and opacity \u2014 shared properties",
+        "All property changes dispatch UPDATE_ELEMENT and reflect immediately",
+        "Position fields (X, Y) and size fields (W, H) shown for all element types",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 13,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-014",
+      "title": "Toolbar",
+      "description": "As a user, I want a top toolbar with quick access to tools and actions.",
+      "acceptanceCriteria": [
+        "Create src/components/canvas/toolbar.tsx",
+        "Left section: Undo and Redo buttons (disabled when at history boundary)",
+        "Center section: tool buttons \u2014 Select (pointer icon), Text (T icon), Writing Lines, Shapes (dropdown), Image Upload",
+        "Right section: Preview button, Export PDF button, save status indicator (Saved/Saving.../Unsaved)",
+        "Active tool visually highlighted with accent background",
+        "Zoom controls integrated: minus button, percentage display, plus button, fit button",
+        "Keyboard shortcuts: V=select, T=text, L=lines, R=rectangle, I=image",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 14,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-015",
+      "title": "Smart alignment guides",
+      "description": "As a user, I want visual snap guides when moving elements so I can align things precisely.",
+      "acceptanceCriteria": [
+        "Show thin magenta guide lines when dragging an element within 5px of alignment with another element's edge or center",
+        "Snap to page horizontal and vertical center lines",
+        "Snap to configurable page margins (default 0.5 inches = 150px at 300 DPI)",
+        "Guide lines render on a separate Konva Layer above elements",
+        "Guides disappear when drag ends",
+        "Toggle button in toolbar to enable/disable snapping",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 15,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-016",
+      "title": "Layer management",
+      "description": "As a user, I want to control which elements appear in front of or behind others.",
+      "acceptanceCriteria": [
+        "Right-click context menu on elements with: Bring to Front, Send to Back, Bring Forward, Send Backward",
+        "Keyboard shortcuts: ] forward, [ backward, Shift+] to front, Shift+[ to back",
+        "Layer changes update element zIndex values and re-render in correct order",
+        "Context menu also shows: Duplicate, Delete, Lock/Unlock",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 16,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-017",
+      "title": "Undo/redo system",
+      "description": "As a user, I want to undo and redo changes so I can experiment freely.",
+      "acceptanceCriteria": [
+        "Cmd+Z undoes last action, Cmd+Shift+Z redoes",
+        "Undo/Redo toolbar buttons show disabled state at history boundaries",
+        "History stores up to 50 page snapshots (deep cloned element arrays)",
+        "These actions create history entries: add, delete, move, resize, rotate, update property, change text",
+        "Undo restores previous page state, redo restores forward state",
+        "Switching pages preserves each page's independent history",
+        "Typecheck passes"
+      ],
+      "priority": 17,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-018",
+      "title": "Image element \u2014 upload and place",
+      "description": "As a user, I want to upload images and place them on my journal pages.",
+      "acceptanceCriteria": [
+        "Image tool in toolbar opens file picker accepting PNG, JPG, SVG, WebP",
+        "Max file size 10MB \u2014 show error toast if exceeded",
+        "Uploaded image stored in IndexedDB via a simple key-value store (src/lib/image-store.ts)",
+        "Image element placed on canvas at reasonable default size (max 50% of page width, maintaining aspect ratio)",
+        "Image renders using Konva Image component loaded from blob URL",
+        "Show warning badge on image if resolution < 150 DPI at current placed size",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 18,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-019",
+      "title": "Auto-save system",
+      "description": "As a user, I want my work saved automatically so I never lose progress.",
+      "acceptanceCriteria": [
+        "Auto-save triggers 2 seconds after last canvas state change (debounced)",
+        "Save status indicator in toolbar: 'Saved' (green), 'Saving...' (yellow), 'Unsaved changes' (gray)",
+        "Create server action saveCanvasData(pageId, canvasData: string) that updates canvas_data column",
+        "On page load, if canvas_data exists for a page, parse and restore elements to canvas state",
+        "If canvas_data is null but customizations exist, render old template view (backward compat)",
+        "Cmd+S triggers immediate save",
+        "Typecheck passes"
+      ],
+      "priority": 19,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-020",
+      "title": "Page thumbnails and navigation",
+      "description": "As a user, I want to see page thumbnails in the left sidebar and click to switch pages.",
+      "acceptanceCriteria": [
+        "Left sidebar renders vertical list of page thumbnails",
+        "Each thumbnail is a scaled-down Konva Stage render (via stage.toDataURL) at ~100px width",
+        "Active page thumbnail has a highlighted border",
+        "Click thumbnail to switch the main canvas to that page",
+        "Page number label below each thumbnail",
+        "Thumbnails lazy-render (only generate images for visible thumbnails using IntersectionObserver)",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 20,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-021",
+      "title": "Page add, delete, duplicate, reorder",
+      "description": "As a user, I want to manage pages \u2014 add new ones, remove, duplicate, and reorder.",
+      "acceptanceCriteria": [
+        "'+ Add Page' button at bottom of page sidebar opens dialog with options: Blank Page, or pick from template list",
+        "Adding a page inserts it after the currently active page",
+        "Right-click page thumbnail shows context menu: Duplicate Page, Delete Page",
+        "Delete shows confirmation dialog before removing",
+        "Duplicate creates a deep copy of the page with new element IDs",
+        "Drag page thumbnails to reorder (uses existing dnd-kit pattern)",
+        "Page count updates in status bar after add/delete",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 21,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-022",
+      "title": "Template-to-canvas converters \u2014 covers and structural",
+      "description": "As a developer, I need converter functions for cover and structural templates so presets can populate the canvas.",
+      "acceptanceCriteria": [
+        "Create src/lib/template-converters.ts with templateToElements(templateId, customizations, trimSize) function",
+        "Convert t-cover-front: title text element (centered, large font), subtitle text element below it",
+        "Convert t-cover-back: centered text element with back-cover content",
+        "Convert t-belongs-to: 'This journal belongs to' text + writing line for name",
+        "Convert t-table-of-contents: title text + numbered list text block",
+        "Convert t-section-divider: large centered section title text + decorative divider line",
+        "All elements positioned to match original template layouts proportionally within trim size",
+        "Typecheck passes"
+      ],
+      "priority": 22,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-023",
+      "title": "Template-to-canvas converters \u2014 daily and planning",
+      "description": "As a developer, I need converter functions for daily/weekly/monthly templates.",
+      "acceptanceCriteria": [
+        "Convert t-gratitude: page header text + 3 prompt text elements + writing lines after each + mood selector shapes + evening reflection section",
+        "Convert t-daily-combined: header + date placeholder + morning/afternoon/evening sections with writing lines",
+        "Convert t-intentions: header + intention prompt texts + writing lines",
+        "Convert t-reflection: header + reflection prompts + writing lines",
+        "Convert t-weekly-planner: header + 7 day sections with day labels and writing lines",
+        "Convert t-monthly-tracker: header + grid of 30/31 checkbox shapes",
+        "Convert t-monthly-review: header + review prompt texts + writing lines",
+        "All element positions proportional to trim size",
+        "Typecheck passes"
+      ],
+      "priority": 23,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-024",
+      "title": "Template-to-canvas converters \u2014 content and special",
+      "description": "As a developer, I need converter functions for content and special templates.",
+      "acceptanceCriteria": [
+        "Convert t-quote-page: large centered quote text element + attribution text below",
+        "Convert t-notes-themed: header text + themed prompt + writing lines filling the page",
+        "Convert t-how-to-use: header + instruction text blocks explaining journal usage",
+        "Convert t-year-review: header + 12 month section texts + writing lines per month",
+        "Typecheck passes"
+      ],
+      "priority": 24,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-025",
+      "title": "Quick-start from preset",
+      "description": "As a user, I want to quickly start a journal from a preset template so I don't design from scratch.",
+      "acceptanceCriteria": [
+        "Create flow shows 'Start from template' option with preset grid (gratitude, daily planner, reflection, etc.)",
+        "Selecting a preset: creates journal via existing createJournal action, then converts each expanded page to canvas elements using templateToElements",
+        "Saves canvas_data for each page to the database",
+        "Redirects to /journals/[slug]/canvas with all pages populated",
+        "All preset elements are fully editable on the canvas (not locked)",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 25,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-026",
+      "title": "Blank canvas start",
+      "description": "As a user, I want to start with a blank journal and add pages from a template sidebar.",
+      "acceptanceCriteria": [
+        "Create flow shows 'Start blank' option \u2014 user picks trim size and collection",
+        "Creates journal with 1 blank page and opens canvas editor",
+        "Template sidebar panel (toggleable via button) shows template categories: Covers, Daily, Weekly, Monthly, Content, Structural",
+        "Clicking a template in sidebar adds a new page after active page with that template's converted elements",
+        "Can also add fully blank pages from sidebar",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 26,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-027",
+      "title": "PDF export from canvas",
+      "description": "As a user, I want to export my journal as a high-quality print-ready PDF.",
+      "acceptanceCriteria": [
+        "Export PDF button in toolbar opens export dialog",
+        "Dialog shows: total page count (with repeat counts), trim size, estimated dimensions",
+        "Create /journals/[slug]/print-canvas route that renders all pages as full-size Konva stages server-side",
+        "Puppeteer navigates to print-canvas route and generates PDF at trim-size dimensions",
+        "Each page renders at 300 DPI pixel dimensions",
+        "Export shows progress indicator while generating",
+        "PDF downloads to user's machine on completion",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 27,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-028",
+      "title": "Keyboard shortcuts",
+      "description": "As a user, I want keyboard shortcuts for common actions so I can work efficiently.",
+      "acceptanceCriteria": [
+        "Cmd+C / Cmd+V: copy/paste elements within and across pages (stores in clipboard state)",
+        "Cmd+D: duplicate selected element at +20px offset",
+        "Delete/Backspace: delete selected elements",
+        "Cmd+A: select all elements on current page",
+        "Arrow keys: nudge selected element 1px (10px with Shift held)",
+        "Cmd+G: group selected elements / Cmd+Shift+G: ungroup",
+        "Cmd+S: force save",
+        "Cmd+E: open export dialog",
+        "Shortcuts only active when canvas is focused (not during text editing)",
+        "Typecheck passes"
+      ],
+      "priority": 28,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-029",
+      "title": "Icons and stickers library",
+      "description": "As a user, I want access to journal-relevant icons to decorate my pages.",
+      "acceptanceCriteria": [
+        "Icons button in toolbar opens icon browser panel (slide-in from right or modal)",
+        "Categories: journaling (pen, book, heart, star), weather, mood, nature, decorative",
+        "Search input filters icons by keyword",
+        "Use better-icons MCP search_icons tool to source SVG icons from Iconify",
+        "Click icon to place it on canvas as an IconElement at default 64x64 size",
+        "Icon properties in panel: size, color (for monochrome icons), opacity",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 29,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-030",
+      "title": "Page backgrounds and borders",
+      "description": "As a user, I want to set page backgrounds and add decorative borders.",
+      "acceptanceCriteria": [
+        "Page background options in properties panel (no selection mode): solid color, gradient (2-color linear with angle), pattern (dots/grid/lines)",
+        "Background stored in PageCanvasState.background as serialized config",
+        "Background renders behind all elements on the Konva stage",
+        "Border element type: decorative rectangle that can be added from toolbar shapes dropdown",
+        "Border styles: solid, double, dashed \u2014 configurable color, thickness, corner radius, margin from page edge",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 30,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-031",
+      "title": "Copy/paste elements across pages",
+      "description": "As a user, I want to copy elements from one page and paste on another for consistent design.",
+      "acceptanceCriteria": [
+        "Cmd+C stores selected element(s) in a clipboard state (in-memory, not system clipboard)",
+        "Switch to another page, Cmd+V pastes elements at same position with new unique IDs",
+        "Right-click context menu includes 'Paste to all pages' option for headers/footers",
+        "'Paste to all pages' adds the clipboard elements to every page in the journal",
+        "Typecheck passes"
+      ],
+      "priority": 31,
+      "passes": true,
+      "notes": "Implemented and verified"
+    },
+    {
+      "id": "US-032",
+      "title": "Update dashboard links and redirect old routes",
+      "description": "As a developer, I need to route users to the canvas editor and clean up old editor code.",
+      "acceptanceCriteria": [
+        "Dashboard 'Open' button links to /journals/[slug]/canvas instead of /journals/[slug]",
+        "/journals/[slug] redirects to /journals/[slug]/canvas via Next.js redirect",
+        "/journals/[slug]/design redirects to /journals/[slug]/canvas",
+        "Remove src/app/journals/[slug]/journal-editor.tsx (old form editor)",
+        "Remove src/app/journals/[slug]/design/design-editor.tsx (old design editor)",
+        "Remove src/components/design/ directory (old properties-panel, font-picker, color-picker, spacing-control)",
+        "Existing preview route /journals/[slug]/preview still works",
+        "Existing export route still works as fallback",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 32,
+      "passes": true,
+      "notes": "Implemented and verified"
+    }
+  ]
+}

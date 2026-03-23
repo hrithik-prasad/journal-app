@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journal Design System Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Botanical Noir */
+    --bn-bg: #0A0A0A;
+    --bn-text: #FFFFFF;
+    --bn-accent1: #C9A84C;
+    --bn-accent2: #8B2E3B;
+    --bn-lines: #333333;
+    --bn-muted: #666666;
+
+    /* Soft & Serene */
+    --ss-bg: #FAF7F2;
+    --ss-text: #4A4A4A;
+    --ss-accent1: #7EB5B2;
+    --ss-accent2: #D4A59A;
+    --ss-lines: #E0D5C7;
+    --ss-muted: #A89F94;
+
+    /* Modern Minimal */
+    --mm-bg: #F5F3EF;
+    --mm-text: #1A1A1A;
+    --mm-accent1: #8B7D6B;
+    --mm-accent2: #C4B5A0;
+    --mm-lines: #D1C9BE;
+    --mm-muted: #999189;
+
+    /* Vintage Soul */
+    --vs-bg: #E8DDD0;
+    --vs-text: #3D3228;
+    --vs-accent1: #8B6F4E;
+    --vs-accent2: #C4A882;
+    --vs-lines: #B8A992;
+    --vs-muted: #9A8C7A;
+
+    /* Spacing scale (8pt grid) */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: #F8F7F4;
+    color: #2A2A2A;
+    line-height: 1.6;
+  }
+
+  /* ========== NAVIGATION ========== */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid #E5E2DD; padding: 12px 40px;
+    display: flex; align-items: center; gap: 32px;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; }
+  .nav a { text-decoration: none; color: #666; font-size: 13px; font-weight: 500; letter-spacing: 0.5px; transition: color 0.2s; }
+  .nav a:hover { color: #1A1A1A; }
+
+  /* ========== HERO ========== */
+  .hero {
+    margin-top: 56px; padding: 80px 60px;
+    background: linear-gradient(135deg, #1A1A1A 0%, #2D2520 50%, #3D3228 100%);
+    color: white; text-align: center;
+  }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 400; margin-bottom: 16px; letter-spacing: 1px; }
+  .hero p { font-size: 16px; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto; font-weight: 300; }
+  .hero-badge { display: inline-block; padding: 6px 20px; border: 1px solid rgba(201,168,76,0.5); color: #C9A84C; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 24px; border-radius: 20px; }
+
+  /* ========== SECTIONS ========== */
+  .section { padding: 64px 60px; max-width: 1400px; margin: 0 auto; }
+  .section-header { margin-bottom: 48px; }
+  .section-header h2 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 400; margin-bottom: 8px; }
+  .section-header p { color: #888; font-size: 14px; font-weight: 300; }
+  .section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #C9A84C; margin-bottom: 8px; font-weight: 600; }
+  .divider { height: 1px; background: #E5E2DD; margin: 0 60px; }
+
+  /* ========== COLOR PALETTES ========== */
+  .palette-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .palette-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+  .palette-card h3 { font-family: 'Playfair Display', serif; font-size: 18px; padding: 20px 24px 4px; font-weight: 600; }
+  .palette-card .palette-desc { padding: 0 24px 16px; font-size: 12px; color: #999; }
+  .swatch-row { display: flex; height: 80px; }
+  .swatch { flex: 1; display: flex; align-items: flex-end; padding: 8px; }
+  .swatch span { font-size: 9px; font-weight: 600; letter-spacing: 0.5px; padding: 2px 6px; border-radius: 3px; }
+  .swatch-details { padding: 16px 24px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .swatch-item { display: flex; align-items: center; gap: 8px; font-size: 11px; }
+  .swatch-dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.08); flex-shrink: 0; }
+  .swatch-label { color: #666; }
+  .swatch-hex { font-family: 'Montserrat', monospace; font-weight: 600; font-size: 10px; color: #333; }
+
+  /* ========== TYPOGRAPHY ========== */
+  .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .type-card { background: white; border-radius: 12px; padding: 32px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+  .type-sample { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #F0EDE8; }
+  .type-meta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .type-tag { font-size: 10px; padding: 4px 10px; background: #F5F3EF; border-radius: 4px; color: #666; font-weight: 500; }
+
+  /* ========== SPACING ========== */
+  .spacing-grid { display: flex; gap: 24px; flex-wrap: wrap; }
+  .spacing-item { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); text-align: center; min-width: 120px; }
+  .spacing-visual { margin: 16px auto; background: #C9A84C; border-radius: 2px; }
+  .spacing-label { font-size: 11px; font-weight: 600; color: #333; }
+  .spacing-value { font-size: 10px; color: #999; margin-top: 4px; }
+
+  /* ========== COMPONENTS ========== */
+  .component-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .component-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+  .component-preview { padding: 32px; background: #FAFAF8; border-bottom: 1px solid #F0EDE8; min-height: 200px; display: flex; align-items: center; justify-content: center; }
+  .component-info { padding: 20px 24px; }
+  .component-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .component-info p { font-size: 12px; color: #999; }
+  .component-info .variants { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .variant-tag { font-size: 9px; padding: 3px 8px; background: #F0EDE8; border-radius: 3px; color: #666; font-weight: 500; }
+
+  /* ========== PAGE TEMPLATES ========== */
+  .template-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .template-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+  .page-preview {
+    aspect-ratio: 5.5/8.5; background: #FEFEFE; border: 1px solid #E8E4DF;
+    margin: 16px; border-radius: 4px; overflow: hidden; position: relative;
+  }
+
+  /* ========== MINI PAGE RENDERINGS ========== */
+  .mini-page { width: 100%; height: 100%; padding: 12%; display: flex; flex-direction: column; font-family: 'Montserrat', sans-serif; }
+
+  /* Cover template */
+  .mini-cover { background: #0A0A0A; color: white; align-items: center; justify-content: center; text-align: center; }
+  .mini-cover .cover-title { font-family: 'Playfair Display', serif; font-size: 14px; letter-spacing: 1px; }
+  .mini-cover .cover-sub { font-size: 7px; color: rgba(255,255,255,0.5); margin-top: 4px; letter-spacing: 2px; text-transform: uppercase; }
+  .mini-cover .cover-accent { width: 30px; height: 1px; background: #C9A84C; margin: 8px auto; }
+
+  /* Belongs to template */
+  .mini-belongs { align-items: center; justify-content: center; text-align: center; gap: 6px; }
+  .mini-belongs .bt-label { font-size: 7px; letter-spacing: 2px; text-transform: uppercase; color: #999; }
+  .mini-belongs .bt-bold { font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+  .mini-belongs .bt-line { width: 60%; height: 1px; background: #E0D5C7; }
+
+  /* Daily page template */
+  .mini-daily { gap: 4px; }
+  .mini-daily .d-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .mini-daily .d-title { font-family: 'Playfair Display', serif; font-size: 9px; font-weight: 600; }
+  .mini-daily .d-date { font-size: 6px; color: #999; }
+  .mini-daily .d-section { margin-bottom: 4px; }
+  .mini-daily .d-label { font-size: 5.5px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: #8B7D6B; margin-bottom: 2px; }
+  .mini-daily .d-line { height: 1px; background: #E8E4DF; margin: 3px 0; }
+  .mini-daily .d-box { border: 1px solid #E8E4DF; border-radius: 2px; padding: 3px; min-height: 16px; }
+  .mini-daily .d-row { display: flex; gap: 4px; }
+  .mini-daily .d-row > * { flex: 1; }
+  .mini-daily .d-dots { display: flex; gap: 2px; margin-top: 2px; }
+  .mini-daily .d-dot { width: 5px; height: 5px; border-radius: 50%; border: 1px solid #D1C9BE; }
+
+  /* Reflection template */
+  .mini-reflect { gap: 4px; }
+  .mini-reflect .r-title { font-family: 'Playfair Display', serif; font-size: 9px; margin-bottom: 2px; }
+  .mini-reflect .r-cols { display: flex; gap: 6px; flex: 1; }
+  .mini-reflect .r-col { flex: 1; border: 1px solid #E8E4DF; border-radius: 2px; padding: 4px; display: flex; flex-direction: column; }
+  .mini-reflect .r-col-title { font-size: 6px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 2px; }
+  .mini-reflect .r-prompt { font-size: 5px; color: #999; font-style: italic; margin-bottom: 2px; }
+  .mini-reflect .r-line { height: 1px; background: #F0EDE8; margin: 2px 0; }
+  .mini-reflect .r-freewrite { border: 1px solid #E8E4DF; border-radius: 2px; padding: 4px; min-height: 30px; }
+  .mini-reflect .r-fw-title { font-size: 6px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 2px; }
+
+  /* Tracker template */
+  .mini-tracker { gap: 4px; align-items: stretch; }
+  .mini-tracker .t-title { font-family: 'Playfair Display', serif; font-size: 9px; text-align: center; margin-bottom: 4px; }
+  .mini-tracker .t-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+  .mini-tracker .t-cell { aspect-ratio: 1; border: 1px solid #E0D5C7; border-radius: 2px; font-size: 4px; display: flex; align-items: center; justify-content: center; color: #999; }
+  .mini-tracker .t-header { font-size: 4px; font-weight: 700; text-transform: uppercase; color: #666; border: none; }
+  .mini-tracker .t-habits { margin-top: 4px; display: flex; flex-direction: column; gap: 2px; }
+  .mini-tracker .t-habit-row { display: flex; align-items: center; gap: 3px; }
+  .mini-tracker .t-habit-label { font-size: 5px; width: 30%; color: #666; }
+  .mini-tracker .t-habit-dots { display: flex; gap: 1px; flex: 1; }
+  .mini-tracker .t-habit-dot { width: 4px; height: 4px; border: 1px solid #D1C9BE; border-radius: 1px; }
+
+  /* Weekly template */
+  .mini-weekly { gap: 3px; }
+  .mini-weekly .w-title { font-family: 'Playfair Display', serif; font-size: 9px; text-align: center; margin-bottom: 4px; }
+  .mini-weekly .w-day { display: flex; border: 1px solid #E8E4DF; border-radius: 2px; overflow: hidden; }
+  .mini-weekly .w-day-label { font-size: 5px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; padding: 3px 4px; background: #F5F3EF; min-width: 28%; color: #666; }
+  .mini-weekly .w-day-area { flex: 1; padding: 3px; border-left: 1px solid #E8E4DF; min-height: 14px; }
+  .mini-weekly .w-notes { border: 1px solid #E8E4DF; border-radius: 2px; padding: 4px; margin-top: 2px; flex: 1; }
+  .mini-weekly .w-notes-label { font-size: 5px; font-weight: 600; text-transform: uppercase; color: #8B7D6B; margin-bottom: 2px; }
+
+  /* Quote page template */
+  .mini-quote { align-items: center; justify-content: center; text-align: center; background: #FAF7F2; }
+  .mini-quote .q-mark { font-family: 'Playfair Display', serif; font-size: 28px; color: #D4A59A; line-height: 1; }
+  .mini-quote .q-text { font-family: 'Lora', serif; font-style: italic; font-size: 7px; color: #666; margin: 4px 0; line-height: 1.6; }
+  .mini-quote .q-dash { width: 16px; height: 1px; background: #D4A59A; margin: 4px auto; }
+  .mini-quote .q-author { font-size: 6px; letter-spacing: 1px; text-transform: uppercase; color: #999; }
+
+  /* Section divider template */
+  .mini-section-div { align-items: center; justify-content: center; text-align: center; background: #F5F3EF; }
+  .mini-section-div .sd-month { font-family: 'Playfair Display', serif; font-size: 16px; letter-spacing: 2px; color: #1A1A1A; }
+  .mini-section-div .sd-line { width: 30px; height: 1px; background: #C9A84C; margin: 6px auto; }
+  .mini-section-div .sd-year { font-size: 8px; letter-spacing: 3px; color: #999; }
+
+  /* Gratitude template */
+  .mini-gratitude { gap: 4px; }
+  .mini-gratitude .g-header { text-align: center; margin-bottom: 4px; }
+  .mini-gratitude .g-title { font-family: 'Playfair Display', serif; font-size: 9px; }
+  .mini-gratitude .g-date { font-size: 5px; color: #999; margin-top: 1px; }
+  .mini-gratitude .g-section { margin-bottom: 3px; }
+  .mini-gratitude .g-label { font-size: 5.5px; font-weight: 600; color: #7EB5B2; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+  .mini-gratitude .g-item { display: flex; align-items: flex-start; gap: 3px; margin: 2px 0; }
+  .mini-gratitude .g-num { font-size: 6px; color: #D4A59A; font-weight: 700; min-width: 8px; }
+  .mini-gratitude .g-line { flex: 1; height: 1px; background: #E0D5C7; margin-top: 5px; }
+  .mini-gratitude .g-prompt { font-size: 5px; color: #aaa; font-style: italic; }
+  .mini-gratitude .g-write-box { border: 1px solid #E0D5C7; border-radius: 2px; padding: 3px; min-height: 24px; }
+  .mini-gratitude .g-write-label { font-size: 5px; color: #7EB5B2; font-style: italic; }
+
+  .template-info { padding: 16px 20px; }
+  .template-info h4 { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .template-info p { font-size: 11px; color: #999; }
+  .template-info .freq { font-size: 10px; color: #C9A84C; font-weight: 600; margin-top: 4px; }
+
+  /* ========== SPECS TABLE ========== */
+  .specs-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+  .specs-table th { background: #F5F3EF; padding: 12px 20px; text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: #666; }
+  .specs-table td { padding: 12px 20px; border-top: 1px solid #F0EDE8; font-size: 13px; }
+  .specs-table tr:hover td { background: #FDFCFA; }
+  .code { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 11px; background: #F5F3EF; padding: 2px 8px; border-radius: 4px; color: #8B6F4E; }
+
+  /* ========== FIGMA INSTRUCTIONS ========== */
+  .figma-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .step-card { background: white; border-radius: 12px; padding: 28px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+  .step-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #C9A84C; color: white; border-radius: 50%; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+  .step-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .step-card p { font-size: 13px; color: #666; line-height: 1.7; }
+  .step-card ul { margin-top: 8px; padding-left: 16px; }
+  .step-card li { font-size: 12px; color: #666; margin: 4px 0; line-height: 1.6; }
+
+  /* ========== COLLECTION PREVIEW ========== */
+  .collection-strip { display: flex; gap: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.06); margin-bottom: 24px; }
+  .collection-panel { flex: 1; padding: 40px 32px; min-height: 280px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .collection-panel h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 4px; }
+  .collection-panel p { font-size: 12px; opacity: 0.7; }
+  .collection-panel .coll-tags { margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .collection-panel .coll-tag { font-size: 9px; padding: 3px 10px; border-radius: 12px; border: 1px solid; opacity: 0.6; }
+
+  /* ========== NAMING CONVENTION ========== */
+  .naming-example { background: #1A1A1A; color: #E8E4DF; border-radius: 12px; padding: 32px; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; line-height: 2.2; overflow-x: auto; }
+  .naming-example .folder { color: #C9A84C; }
+  .naming-example .file { color: #7EB5B2; }
+  .naming-example .comment { color: #666; }
+  .naming-example .indent { padding-left: 20px; }
+  .naming-example .indent2 { padding-left: 40px; }
+  .naming-example .indent3 { padding-left: 60px; }
+
+  /* ========== CHECKLIST ========== */
+  .checklist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .checklist-card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+  .checklist-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .checklist-card .check-icon { width: 20px; height: 20px; background: #F0EDE8; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; }
+  .checklist-card li { font-size: 12px; color: #666; margin: 8px 0; padding-left: 24px; position: relative; line-height: 1.5; list-style: none; }
+  .checklist-card li::before { content: ''; position: absolute; left: 0; top: 4px; width: 14px; height: 14px; border: 1.5px solid #D1C9BE; border-radius: 3px; }
+
+  @media (max-width: 1200px) { .palette-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 900px) {
+    .component-grid, .template-grid, .checklist-grid { grid-template-columns: repeat(2, 1fr); }
+    .figma-steps { grid-template-columns: 1fr; }
+    .section { padding: 48px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-logo">Journal DS</div>
+  <a href="#colors">Colors</a>
+  <a href="#typography">Typography</a>
+  <a href="#spacing">Spacing</a>
+  <a href="#components">Components</a>
+  <a href="#templates">Templates</a>
+  <a href="#collections">Collections</a>
+  <a href="#figma-setup">Figma Setup</a>
+  <a href="#checklist">Checklist</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">Design System v1.0</div>
+  <h1>Journal Design System</h1>
+  <p>A complete visual blueprint for building consistent, beautiful, scalable journals. Use this as your 1:1 reference when building components in Figma.</p>
+</header>
+
+<!-- ============================================ -->
+<!-- SECTION: COLOR PALETTES -->
+<!-- ============================================ -->
+<section class="section" id="colors">
+  <div class="section-header">
+    <div class="section-label">01 / Design Tokens</div>
+    <h2>Color Collections</h2>
+    <p>Four aesthetic collections. Each journal picks one collection &mdash; every component inherits its palette automatically.</p>
+  </div>
+
+  <div class="palette-grid">
+    <!-- Botanical Noir -->
+    <div class="palette-card">
+      <h3>Botanical Noir</h3>
+      <div class="palette-desc">Dark, moody, elegant. Gold accents on black.</div>
+      <div class="swatch-row">
+        <div class="swatch" style="background:#0A0A0A;"><span style="color:#666;">#0A0A0A</span></div>
+        <div class="swatch" style="background:#C9A84C;"><span style="color:#7A6520;">#C9A84C</span></div>
+        <div class="swatch" style="background:#8B2E3B;"><span style="color:#F0C0C8;">#8B2E3B</span></div>
+        <div class="swatch" style="background:#333333;"><span style="color:#777;">#333333</span></div>
+      </div>
+      <div class="swatch-details">
+        <div class="swatch-item"><div class="swatch-dot" style="background:#0A0A0A;"></div><div><div class="swatch-label">Background</div><div class="swatch-hex">#0A0A0A</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#FFFFFF;"></div><div><div class="swatch-label">Text</div><div class="swatch-hex">#FFFFFF</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#C9A84C;"></div><div><div class="swatch-label">Accent 1</div><div class="swatch-hex">#C9A84C</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#8B2E3B;"></div><div><div class="swatch-label">Accent 2</div><div class="swatch-hex">#8B2E3B</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#333333;"></div><div><div class="swatch-label">Lines</div><div class="swatch-hex">#333333</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#666666;"></div><div><div class="swatch-label">Muted</div><div class="swatch-hex">#666666</div></div></div>
+      </div>
+    </div>
+
+    <!-- Soft & Serene -->
+    <div class="palette-card">
+      <h3>Soft &amp; Serene</h3>
+      <div class="palette-desc">Warm, calming, watercolor-inspired. Sage &amp; blush.</div>
+      <div class="swatch-row">
+        <div class="swatch" style="background:#FAF7F2;"><span style="color:#999;">#FAF7F2</span></div>
+        <div class="swatch" style="background:#7EB5B2;"><span style="color:#fff;">#7EB5B2</span></div>
+        <div class="swatch" style="background:#D4A59A;"><span style="color:#fff;">#D4A59A</span></div>
+        <div class="swatch" style="background:#E0D5C7;"><span style="color:#999;">#E0D5C7</span></div>
+      </div>
+      <div class="swatch-details">
+        <div class="swatch-item"><div class="swatch-dot" style="background:#FAF7F2;"></div><div><div class="swatch-label">Background</div><div class="swatch-hex">#FAF7F2</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#4A4A4A;"></div><div><div class="swatch-label">Text</div><div class="swatch-hex">#4A4A4A</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#7EB5B2;"></div><div><div class="swatch-label">Accent 1</div><div class="swatch-hex">#7EB5B2</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#D4A59A;"></div><div><div class="swatch-label">Accent 2</div><div class="swatch-hex">#D4A59A</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#E0D5C7;"></div><div><div class="swatch-label">Lines</div><div class="swatch-hex">#E0D5C7</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#A89F94;"></div><div><div class="swatch-label">Muted</div><div class="swatch-hex">#A89F94</div></div></div>
+      </div>
+    </div>
+
+    <!-- Modern Minimal -->
+    <div class="palette-card">
+      <h3>Modern Minimal</h3>
+      <div class="palette-desc">Clean, warm neutrals. Taupe accents on off-white.</div>
+      <div class="swatch-row">
+        <div class="swatch" style="background:#F5F3EF;"><span style="color:#999;">#F5F3EF</span></div>
+        <div class="swatch" style="background:#1A1A1A;"><span style="color:#999;">#1A1A1A</span></div>
+        <div class="swatch" style="background:#8B7D6B;"><span style="color:#fff;">#8B7D6B</span></div>
+        <div class="swatch" style="background:#D1C9BE;"><span style="color:#888;">#D1C9BE</span></div>
+      </div>
+      <div class="swatch-details">
+        <div class="swatch-item"><div class="swatch-dot" style="background:#F5F3EF;"></div><div><div class="swatch-label">Background</div><div class="swatch-hex">#F5F3EF</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#1A1A1A;"></div><div><div class="swatch-label">Text</div><div class="swatch-hex">#1A1A1A</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#8B7D6B;"></div><div><div class="swatch-label">Accent 1</div><div class="swatch-hex">#8B7D6B</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#C4B5A0;"></div><div><div class="swatch-label">Accent 2</div><div class="swatch-hex">#C4B5A0</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#D1C9BE;"></div><div><div class="swatch-label">Lines</div><div class="swatch-hex">#D1C9BE</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#999189;"></div><div><div class="swatch-label">Muted</div><div class="swatch-hex">#999189</div></div></div>
+      </div>
+    </div>
+
+    <!-- Vintage Soul -->
+    <div class="palette-card">
+      <h3>Vintage Soul</h3>
+      <div class="palette-desc">Warm, nostalgic, paper-textured. Brown &amp; cream.</div>
+      <div class="swatch-row">
+        <div class="swatch" style="background:#E8DDD0;"><span style="color:#999;">#E8DDD0</span></div>
+        <div class="swatch" style="background:#3D3228;"><span style="color:#C4A882;">#3D3228</span></div>
+        <div class="swatch" style="background:#8B6F4E;"><span style="color:#fff;">#8B6F4E</span></div>
+        <div class="swatch" style="background:#B8A992;"><span style="color:#fff;">#B8A992</span></div>
+      </div>
+      <div class="swatch-details">
+        <div class="swatch-item"><div class="swatch-dot" style="background:#E8DDD0;"></div><div><div class="swatch-label">Background</div><div class="swatch-hex">#E8DDD0</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#3D3228;"></div><div><div class="swatch-label">Text</div><div class="swatch-hex">#3D3228</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#8B6F4E;"></div><div><div class="swatch-label">Accent 1</div><div class="swatch-hex">#8B6F4E</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#C4A882;"></div><div><div class="swatch-label">Accent 2</div><div class="swatch-hex">#C4A882</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#B8A992;"></div><div><div class="swatch-label">Lines</div><div class="swatch-hex">#B8A992</div></div></div>
+        <div class="swatch-item"><div class="swatch-dot" style="background:#9A8C7A;"></div><div><div class="swatch-label">Muted</div><div class="swatch-hex">#9A8C7A</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================ -->
+<!-- SECTION: TYPOGRAPHY -->
+<!-- ============================================ -->
+<section class="section" id="typography">
+  <div class="section-header">
+    <div class="section-label">02 / Design Tokens</div>
+    <h2>Typography Scale</h2>
+    <p>Three font families, six defined sizes. Never introduce a font outside this system.</p>
+  </div>
+
+  <div class="type-grid">
+    <div class="type-card">
+      <div class="type-sample">
+        <div style="font-family:'Playfair Display',serif; font-size:36px; font-weight:400; line-height:1.2;">The Daily Journal</div>
+      </div>
+      <div style="font-weight:600; font-size:13px; margin-bottom:8px;">heading-display</div>
+      <p style="font-size:12px; color:#888; margin-bottom:12px;">Journal cover titles, section divider pages</p>
+      <div class="type-meta">
+        <span class="type-tag">Playfair Display</span>
+        <span class="type-tag">Regular 400</span>
+        <span class="type-tag">36 &ndash; 48pt</span>
+        <span class="type-tag">Line-height: 1.2</span>
+      </div>
+    </div>
+
+    <div class="type-card">
+      <div class="type-sample">
+        <div style="font-family:'Montserrat',sans-serif; font-size:18px; font-weight:700; letter-spacing:2px; text-transform:uppercase;">SELF REFLECTION</div>
+      </div>
+      <div style="font-weight:600; font-size:13px; margin-bottom:8px;">heading-section</div>
+      <p style="font-size:12px; color:#888; margin-bottom:12px;">Interior page titles, section headers</p>
+      <div class="type-meta">
+        <span class="type-tag">Montserrat</span>
+        <span class="type-tag">Bold 700</span>
+        <span class="type-tag">16 &ndash; 18pt</span>
+        <span class="type-tag">Letter-spacing: 2px</span>
+      </div>
+    </div>
+
+    <div class="type-card">
+      <div class="type-sample">
+        <div style="font-family:'Lora',serif; font-size:14px; font-style:italic; color:#666;">I'm grateful for :</div>
+      </div>
+      <div style="font-weight:600; font-size:13px; margin-bottom:8px;">heading-prompt</div>
+      <p style="font-size:12px; color:#888; margin-bottom:12px;">Prompt labels, writing cues, instructions</p>
+      <div class="type-meta">
+        <span class="type-tag">Lora</span>
+        <span class="type-tag">Italic 400</span>
+        <span class="type-tag">11 &ndash; 13pt</span>
+        <span class="type-tag">Line-height: 1.5</span>
+      </div>
+    </div>
+
+    <div class="type-card">
+      <div class="type-sample">
+        <div style="font-family:'Montserrat',sans-serif; font-size:9px; font-weight:300; letter-spacing:2px; text-transform:uppercase; color:#999;">DATE: &nbsp;&nbsp;/&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PAGE 01</div>
+      </div>
+      <div style="font-weight:600; font-size:13px; margin-bottom:8px;">caption</div>
+      <p style="font-size:12px; color:#888; margin-bottom:12px;">Dates, page numbers, small labels</p>
+      <div class="type-meta">
+        <span class="type-tag">Montserrat</span>
+        <span class="type-tag">Light 300</span>
+        <span class="type-tag">8 &ndash; 9pt</span>
+        <span class="type-tag">Letter-spacing: 2px</span>
+      </div>
+    </div>
+
+    <div class="type-card">
+      <div class="type-sample">
+        <div style="font-family:'Great Vibes',cursive; font-size:32px; color:#8B7D6B;">daily Journal</div>
+      </div>
+      <div style="font-weight:600; font-size:13px; margin-bottom:8px;">accent-script</div>
+      <p style="font-size:12px; color:#888; margin-bottom:12px;">Decorative cover text, special accents only</p>
+      <div class="type-meta">
+        <span class="type-tag">Great Vibes</span>
+        <span class="type-tag">Regular 400</span>
+        <span class="type-tag">24 &ndash; 36pt</span>
+        <span class="type-tag">Covers only</span>
+      </div>
+    </div>
+
+    <div class="type-card">
+      <div class="type-sample" style="display:flex; flex-direction:column; gap:8px;">
+        <div style="border-bottom:1px solid #E0D5C7; padding-bottom:10px; height: 28px;"></div>
+        <div style="border-bottom:1px solid #E0D5C7; padding-bottom:10px; height: 28px;"></div>
+        <div style="border-bottom:1px solid #E0D5C7; padding-bottom:10px; height: 28px;"></div>
+      </div>
+      <div style="font-weight:600; font-size:13px; margin-bottom:8px;">body-lines</div>
+      <p style="font-size:12px; color:#888; margin-bottom:12px;">Writing lines for journal entries</p>
+      <div class="type-meta">
+        <span class="type-tag">28pt line-height</span>
+        <span class="type-tag">1px stroke</span>
+        <span class="type-tag">Uses "Lines" color token</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================ -->
+<!-- SECTION: SPACING -->
+<!-- ============================================ -->
+<section class="section" id="spacing">
+  <div class="section-header">
+    <div class="section-label">03 / Design Tokens</div>
+    <h2>Spacing Scale</h2>
+    <p>8pt grid system. All padding, margins, and gaps use only these values.</p>
+  </div>
+
+  <div class="spacing-grid">
+    <div class="spacing-item">
+      <div class="spacing-label">xs</div>
+      <div class="spacing-visual" style="width:4px; height:4px;"></div>
+      <div class="spacing-value">4px</div>
+      <div style="font-size:9px; color:#aaa; margin-top:4px;">Checkbox gaps</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-label">sm</div>
+      <div class="spacing-visual" style="width:8px; height:8px;"></div>
+      <div class="spacing-value">8px</div>
+      <div style="font-size:9px; color:#aaa; margin-top:4px;">Inner padding</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-label">md</div>
+      <div class="spacing-visual" style="width:16px; height:16px;"></div>
+      <div class="spacing-value">16px</div>
+      <div style="font-size:9px; color:#aaa; margin-top:4px;">Standard gaps</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-label">lg</div>
+      <div class="spacing-visual" style="width:24px; height:24px;"></div>
+      <div class="spacing-value">24px</div>
+      <div style="font-size:9px; color:#aaa; margin-top:4px;">Section spacing</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-label">xl</div>
+      <div class="spacing-visual" style="width:32px; height:32px;"></div>
+      <div class="spacing-value">32px</div>
+      <div style="font-size:9px; color:#aaa; margin-top:4px;">Page margins</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-label">2xl</div>
+      <div class="spacing-visual" style="width:48px; height:48px;"></div>
+      <div class="spacing-value">48px</div>
+      <div style="font-size:9px; color:#aaa; margin-top:4px;">Major breaks</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-label">3xl</div>
+      <div class="spacing-visual" style="width:64px; height:64px;"></div>
+      <div class="spacing-value">64px</div>
+      <div style="font-size:9px; color:#aaa; margin-top:4px;">Cover padding</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================ -->
+<!-- SECTION: COMPONENTS -->
+<!-- ============================================ -->
+<section class="section" id="components">
+  <div class="section-header">
+    <div class="section-label">04 / Component Library</div>
+    <h2>Reusable Components</h2>
+    <p>Build these once in Figma. Every journal page is assembled from these parts.</p>
+  </div>
+
+  <div class="component-grid">
+    <!-- Prompt Text Block -->
+    <div class="component-card">
+      <div class="component-preview">
+        <div style="width:100%;">
+          <div style="font-family:'Lora',serif; font-style:italic; font-size:12px; color:#8B7D6B; margin-bottom:8px;">I'm grateful for :</div>
+          <div style="border-bottom:1px solid #E0D5C7; margin:10px 0;"></div>
+          <div style="border-bottom:1px solid #E0D5C7; margin:10px 0;"></div>
+          <div style="border-bottom:1px solid #E0D5C7; margin:10px 0;"></div>
+        </div>
+      </div>
+      <div class="component-info">
+        <h4>Prompt / Text Block</h4>
+        <p>Label + writing lines. Core building block of every page.</p>
+        <div class="variants">
+          <span class="variant-tag">With Label</span>
+          <span class="variant-tag">Without Label</span>
+          <span class="variant-tag">3-line</span>
+          <span class="variant-tag">5-line</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checkbox List -->
+    <div class="component-card">
+      <div class="component-preview">
+        <div style="width:100%;">
+          <div style="font-family:'Montserrat',sans-serif; font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#1A1A1A; margin-bottom:12px;">Things To Do</div>
+          <div style="display:flex; align-items:center; gap:8px; margin:8px 0;"><div style="width:14px; height:14px; border:1.5px solid #D1C9BE; border-radius:3px;"></div><div style="flex:1; border-bottom:1px solid #E8E4DF; height:1px;"></div></div>
+          <div style="display:flex; align-items:center; gap:8px; margin:8px 0;"><div style="width:14px; height:14px; border:1.5px solid #D1C9BE; border-radius:3px;"></div><div style="flex:1; border-bottom:1px solid #E8E4DF; height:1px;"></div></div>
+          <div style="display:flex; align-items:center; gap:8px; margin:8px 0;"><div style="width:14px; height:14px; border:1.5px solid #D1C9BE; border-radius:3px;"></div><div style="flex:1; border-bottom:1px solid #E8E4DF; height:1px;"></div></div>
+          <div style="display:flex; align-items:center; gap:8px; margin:8px 0;"><div style="width:14px; height:14px; border:1.5px solid #D1C9BE; border-radius:3px;"></div><div style="flex:1; border-bottom:1px solid #E8E4DF; height:1px;"></div></div>
+        </div>
+      </div>
+      <div class="component-info">
+        <h4>Prompt / Checklist Block</h4>
+        <p>To-do lists, gratitude items, goal tracking.</p>
+        <div class="variants">
+          <span class="variant-tag">Checkboxes</span>
+          <span class="variant-tag">Bullets</span>
+          <span class="variant-tag">Numbered</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mood Tracker -->
+    <div class="component-card">
+      <div class="component-preview">
+        <div style="text-align:center;">
+          <div style="font-family:'Montserrat',sans-serif; font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#1A1A1A; margin-bottom:12px;">Today's Mood</div>
+          <div style="display:flex; gap:12px; justify-content:center;">
+            <div style="width:32px; height:32px; border-radius:50%; border:2px solid #D4A59A; display:flex; align-items:center; justify-content:center; font-size:16px;">&#128522;</div>
+            <div style="width:32px; height:32px; border-radius:50%; border:2px solid #D1C9BE; display:flex; align-items:center; justify-content:center; font-size:16px;">&#128528;</div>
+            <div style="width:32px; height:32px; border-radius:50%; border:2px solid #D1C9BE; display:flex; align-items:center; justify-content:center; font-size:16px;">&#128532;</div>
+            <div style="width:32px; height:32px; border-radius:50%; border:2px solid #D1C9BE; display:flex; align-items:center; justify-content:center; font-size:16px;">&#128544;</div>
+            <div style="width:32px; height:32px; border-radius:50%; border:2px solid #D1C9BE; display:flex; align-items:center; justify-content:center; font-size:16px;">&#128553;</div>
+          </div>
+        </div>
+      </div>
+      <div class="component-info">
+        <h4>Prompt / Mood Selector</h4>
+        <p>Emoji faces, star ratings, or numbered scales.</p>
+        <div class="variants">
+          <span class="variant-tag">Emoji</span>
+          <span class="variant-tag">Stars</span>
+          <span class="variant-tag">1-10 Scale</span>
+          <span class="variant-tag">Fill Bar</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day-of-Week Selector -->
+    <div class="component-card">
+      <div class="component-preview">
+        <div style="text-align:center;">
+          <div style="display:flex; gap:8px; justify-content:center;">
+            <div style="width:28px; height:28px; border-radius:50%; border:1.5px solid #D1C9BE; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:600; color:#999;">S</div>
+            <div style="width:28px; height:28px; border-radius:50%; background:#8B7D6B; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:600; color:#fff;">M</div>
+            <div style="width:28px; height:28px; border-radius:50%; border:1.5px solid #D1C9BE; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:600; color:#999;">T</div>
+            <div style="width:28px; height:28px; border-radius:50%; border:1.5px solid #D1C9BE; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:600; color:#999;">W</div>
+            <div style="width:28px; height:28px; border-radius:50%; border:1.5px solid #D1C9BE; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:600; color:#999;">T</div>
+            <div style="width:28px; height:28px; border-radius:50%; border:1.5px solid #D1C9BE; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:600; color:#999;">F</div>
+            <div style="width:28px; height:28px; border-radius:50%; border:1.5px solid #D1C9BE; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:600; color:#999;">S</div>
+          </div>
+        </div>
+      </div>
+      <div class="component-info">
+        <h4>Page / Day Selector</h4>
+        <p>Circle the current day of the week.</p>
+        <div class="variants">
+          <span class="variant-tag">Circles</span>
+          <span class="variant-tag">Underline</span>
+          <span class="variant-tag">Highlight</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Habit Tracker Grid -->
+    <div class="component-card">
+      <div class="component-preview">
+        <div style="width:100%;">
+          <div style="font-family:'Montserrat',sans-serif; font-size:10px; font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-bottom:10px;">Habit Tracker</div>
+          <div style="display:flex; align-items:center; gap:4px; margin:6px 0;">
+            <div style="font-size:9px; color:#666; width:60px;">Exercise</div>
+            <div style="display:flex; gap:3px;">
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px;"></div>
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px; background:#7EB5B2;"></div>
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px; background:#7EB5B2;"></div>
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px;"></div>
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px;"></div>
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px;"></div>
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px;"></div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:4px; margin:6px 0;">
+            <div style="font-size:9px; color:#666; width:60px;">Meditate</div>
+            <div style="display:flex; gap:3px;">
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px; background:#D4A59A;"></div>
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px;"></div>
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px; background:#D4A59A;"></div>
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px; background:#D4A59A;"></div>
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px;"></div>
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px;"></div>
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px;"></div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:4px; margin:6px 0;">
+            <div style="font-size:9px; color:#666; width:60px;">Read</div>
+            <div style="display:flex; gap:3px;">
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px;"></div>
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px;"></div>
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px;"></div>
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px;"></div>
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px;"></div>
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px;"></div>
+              <div style="width:10px; height:10px; border:1px solid #D1C9BE; border-radius:2px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="component-info">
+        <h4>Prompt / Habit Tracker Grid</h4>
+        <p>Weekly or monthly habit tracking rows.</p>
+        <div class="variants">
+          <span class="variant-tag">7-day</span>
+          <span class="variant-tag">30-day</span>
+          <span class="variant-tag">3 rows</span>
+          <span class="variant-tag">6 rows</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Divider -->
+    <div class="component-card">
+      <div class="component-preview" style="background:#F5F3EF;">
+        <div style="text-align:center;">
+          <div style="width:40px; height:1px; background:#C9A84C; margin:0 auto 12px;"></div>
+          <div style="font-family:'Playfair Display',serif; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:#999;">Chapter</div>
+          <div style="font-family:'Playfair Display',serif; font-size:24px; color:#1A1A1A; margin:4px 0;">January</div>
+          <div style="font-size:9px; letter-spacing:2px; color:#C9A84C;">2026</div>
+          <div style="width:40px; height:1px; background:#C9A84C; margin:12px auto 0;"></div>
+        </div>
+      </div>
+      <div class="component-info">
+        <h4>Section / Divider Page</h4>
+        <p>Monthly or chapter breaks between journal sections.</p>
+        <div class="variants">
+          <span class="variant-tag">Centered</span>
+          <span class="variant-tag">Left-aligned</span>
+          <span class="variant-tag">With illustration</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================ -->
+<!-- SECTION: PAGE TEMPLATES -->
+<!-- ============================================ -->
+<section class="section" id="templates">
+  <div class="section-header">
+    <div class="section-label">05 / Page Templates</div>
+    <h2>Master Page Layouts</h2>
+    <p>Pre-built page compositions. Clone these in Figma, swap the color collection, and customize prompts.</p>
+  </div>
+
+  <div class="template-grid">
+    <!-- Cover -->
+    <div class="template-card">
+      <div class="page-preview">
+        <div class="mini-page mini-cover">
+          <div class="cover-accent"></div>
+          <div class="cover-title">Self Reflection</div>
+          <div style="font-family:'Great Vibes',cursive; font-size:11px; margin:2px 0;">Journal</div>
+          <div class="cover-accent"></div>
+          <div class="cover-sub">2026 Edition</div>
+        </div>
+      </div>
+      <div class="template-info">
+        <h4>T-Cover-Front</h4>
+        <p>Front cover with title, subtitle, year badge, illustration slot</p>
+        <div class="freq">1x per journal</div>
+      </div>
+    </div>
+
+    <!-- Belongs To -->
+    <div class="template-card">
+      <div class="page-preview">
+        <div class="mini-page mini-belongs">
+          <div class="bt-label">This Book</div>
+          <div class="bt-bold">BELONGS TO:</div>
+          <div style="height:8px;"></div>
+          <div class="bt-line"></div>
+          <div class="bt-line"></div>
+          <div class="bt-line"></div>
+        </div>
+      </div>
+      <div class="template-info">
+        <h4>T-Belongs-To</h4>
+        <p>Ownership page &mdash; matches each journal's aesthetic</p>
+        <div class="freq">1x per journal</div>
+      </div>
+    </div>
+
+    <!-- Section Divider -->
+    <div class="template-card">
+      <div class="page-preview">
+        <div class="mini-page mini-section-div">
+          <div class="sd-line"></div>
+          <div class="sd-month">January</div>
+          <div class="sd-line"></div>
+          <div class="sd-year">2026</div>
+        </div>
+      </div>
+      <div class="template-info">
+        <h4>T-Section-Divider</h4>
+        <p>Monthly or chapter title page with decorative elements</p>
+        <div class="freq">12x for monthly journals</div>
+      </div>
+    </div>
+
+    <!-- Quote Page -->
+    <div class="template-card">
+      <div class="page-preview">
+        <div class="mini-page mini-quote">
+          <div class="q-mark">&ldquo;</div>
+          <div class="q-text">The journey of a thousand miles begins with a single step.</div>
+          <div class="q-dash"></div>
+          <div class="q-author">Lao Tzu</div>
+        </div>
+      </div>
+      <div class="template-info">
+        <h4>T-Quote-Page</h4>
+        <p>Inspirational quote between sections for breathing room</p>
+        <div class="freq">As needed (every 10&ndash;15 pages)</div>
+      </div>
+    </div>
+
+    <!-- Daily Combined -->
+    <div class="template-card">
+      <div class="page-preview">
+        <div class="mini-page mini-daily">
+          <div class="d-header">
+            <div class="d-title">My Daily Page</div>
+            <div class="d-date">DATE: &nbsp;/&nbsp;/</div>
+          </div>
+          <div class="d-section">
+            <div class="d-label">Grateful for</div>
+            <div class="d-line"></div><div class="d-line"></div><div class="d-line"></div>
+          </div>
+          <div class="d-section">
+            <div class="d-label">Today's Focus</div>
+            <div class="d-box"></div>
+          </div>
+          <div class="d-row">
+            <div class="d-section">
+              <div class="d-label">Mood</div>
+              <div class="d-dots"><div class="d-dot"></div><div class="d-dot"></div><div class="d-dot"></div><div class="d-dot"></div><div class="d-dot"></div></div>
+            </div>
+            <div class="d-section">
+              <div class="d-label">Day Rating</div>
+              <div class="d-dots"><div class="d-dot"></div><div class="d-dot"></div><div class="d-dot"></div><div class="d-dot"></div><div class="d-dot"></div></div>
+            </div>
+          </div>
+          <div class="d-section" style="flex:1;">
+            <div class="d-label">Reflection</div>
+            <div class="d-line"></div><div class="d-line"></div><div class="d-line"></div><div class="d-line"></div>
+          </div>
+        </div>
+      </div>
+      <div class="template-info">
+        <h4>T-Daily-Combined</h4>
+        <p>All-in-one daily page: gratitude + focus + mood + reflection</p>
+        <div class="freq">Repeating (core journal page)</div>
+      </div>
+    </div>
+
+    <!-- Self Reflection -->
+    <div class="template-card">
+      <div class="page-preview">
+        <div class="mini-page mini-reflect">
+          <div class="r-title">Self Reflection</div>
+          <div class="r-cols">
+            <div class="r-col">
+              <div class="r-col-title">Past</div>
+              <div class="r-prompt">I'm grateful for:</div>
+              <div class="r-line"></div><div class="r-line"></div><div class="r-line"></div>
+            </div>
+            <div class="r-col">
+              <div class="r-col-title">Future</div>
+              <div class="r-prompt">Things I hope for:</div>
+              <div class="r-line"></div><div class="r-line"></div><div class="r-line"></div>
+            </div>
+          </div>
+          <div class="r-freewrite">
+            <div class="r-fw-title">Reflection</div>
+            <div class="r-line"></div><div class="r-line"></div>
+          </div>
+        </div>
+      </div>
+      <div class="template-info">
+        <h4>T-Reflection</h4>
+        <p>Past/Future columns with freewrite reflection area</p>
+        <div class="freq">Repeating or weekly</div>
+      </div>
+    </div>
+
+    <!-- Habit Tracker -->
+    <div class="template-card">
+      <div class="page-preview">
+        <div class="mini-page mini-tracker">
+          <div class="t-title">Monthly Tracker</div>
+          <div class="t-grid">
+            <div class="t-cell t-header">S</div><div class="t-cell t-header">M</div><div class="t-cell t-header">T</div><div class="t-cell t-header">W</div><div class="t-cell t-header">T</div><div class="t-cell t-header">F</div><div class="t-cell t-header">S</div>
+            <div class="t-cell">1</div><div class="t-cell">2</div><div class="t-cell">3</div><div class="t-cell">4</div><div class="t-cell">5</div><div class="t-cell">6</div><div class="t-cell">7</div>
+            <div class="t-cell">8</div><div class="t-cell">9</div><div class="t-cell">10</div><div class="t-cell">11</div><div class="t-cell">12</div><div class="t-cell">13</div><div class="t-cell">14</div>
+            <div class="t-cell">15</div><div class="t-cell">16</div><div class="t-cell">17</div><div class="t-cell">18</div><div class="t-cell">19</div><div class="t-cell">20</div><div class="t-cell">21</div>
+          </div>
+          <div class="t-habits">
+            <div class="t-habit-row"><div class="t-habit-label">Habit 1</div><div class="t-habit-dots"><div class="t-habit-dot"></div><div class="t-habit-dot"></div><div class="t-habit-dot"></div><div class="t-habit-dot"></div><div class="t-habit-dot"></div><div class="t-habit-dot"></div><div class="t-habit-dot"></div></div></div>
+            <div class="t-habit-row"><div class="t-habit-label">Habit 2</div><div class="t-habit-dots"><div class="t-habit-dot"></div><div class="t-habit-dot"></div><div class="t-habit-dot"></div><div class="t-habit-dot"></div><div class="t-habit-dot"></div><div class="t-habit-dot"></div><div class="t-habit-dot"></div></div></div>
+            <div class="t-habit-row"><div class="t-habit-label">Habit 3</div><div class="t-habit-dots"><div class="t-habit-dot"></div><div class="t-habit-dot"></div><div class="t-habit-dot"></div><div class="t-habit-dot"></div><div class="t-habit-dot"></div><div class="t-habit-dot"></div><div class="t-habit-dot"></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="template-info">
+        <h4>T-Monthly-Tracker</h4>
+        <p>Calendar grid + habit tracking rows below</p>
+        <div class="freq">12x per journal</div>
+      </div>
+    </div>
+
+    <!-- Weekly Planner -->
+    <div class="template-card">
+      <div class="page-preview">
+        <div class="mini-page mini-weekly">
+          <div class="w-title">Weekly Planner</div>
+          <div class="w-day"><div class="w-day-label">Mon</div><div class="w-day-area"></div></div>
+          <div class="w-day"><div class="w-day-label">Tue</div><div class="w-day-area"></div></div>
+          <div class="w-day"><div class="w-day-label">Wed</div><div class="w-day-area"></div></div>
+          <div class="w-day"><div class="w-day-label">Thu</div><div class="w-day-area"></div></div>
+          <div class="w-day"><div class="w-day-label">Fri</div><div class="w-day-area"></div></div>
+          <div class="w-day"><div class="w-day-label">Sat</div><div class="w-day-area"></div></div>
+          <div class="w-day"><div class="w-day-label">Sun</div><div class="w-day-area"></div></div>
+          <div class="w-notes">
+            <div class="w-notes-label">Weekly Win</div>
+          </div>
+        </div>
+      </div>
+      <div class="template-info">
+        <h4>T-Weekly-Planner</h4>
+        <p>7-day layout with notes/goals sidebar</p>
+        <div class="freq">Repeating (52x for yearly)</div>
+      </div>
+    </div>
+
+    <!-- Gratitude -->
+    <div class="template-card">
+      <div class="page-preview" style="background: #FAF7F2;">
+        <div class="mini-page mini-gratitude">
+          <div class="g-header">
+            <div class="g-title">5-Minute Gratitude</div>
+            <div class="g-date">DATE: &nbsp;/&nbsp;/</div>
+          </div>
+          <div class="g-section">
+            <div class="g-label">I am grateful for...</div>
+            <div class="g-item"><div class="g-num">1.</div><div class="g-line"></div></div>
+            <div class="g-item"><div class="g-num">2.</div><div class="g-line"></div></div>
+            <div class="g-item"><div class="g-num">3.</div><div class="g-line"></div></div>
+          </div>
+          <div class="g-section">
+            <div class="g-label">Today I will make great by...</div>
+            <div class="g-item"><div class="g-line"></div></div>
+            <div class="g-item"><div class="g-line"></div></div>
+          </div>
+          <div class="g-section">
+            <div class="g-label">Daily affirmation</div>
+            <div class="g-write-box">
+              <div class="g-write-label">I am...</div>
+            </div>
+          </div>
+          <div class="g-section" style="flex:1;">
+            <div class="g-label">Evening reflection</div>
+            <div class="g-prompt">Best thing that happened today:</div>
+            <div class="g-item"><div class="g-line"></div></div>
+            <div class="g-item"><div class="g-line"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="template-info">
+        <h4>T-Gratitude</h4>
+        <p>Morning gratitude + intention + evening reflection</p>
+        <div class="freq">Repeating (core page)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================ -->
+<!-- SECTION: COLLECTION PREVIEW -->
+<!-- ============================================ -->
+<section class="section" id="collections">
+  <div class="section-header">
+    <div class="section-label">06 / Aesthetic Collections</div>
+    <h2>Collection Themes</h2>
+    <p>Same components, different visual identity. Swap the color collection to create an entirely new journal line.</p>
+  </div>
+
+  <div class="collection-strip">
+    <div class="collection-panel" style="background: #0A0A0A; color: #FFFFFF;">
+      <h3>Botanical Noir</h3>
+      <p>Dark, moody, elegant</p>
+      <div class="coll-tags">
+        <span class="coll-tag" style="color:#C9A84C; border-color:#C9A84C;">Gold accents</span>
+        <span class="coll-tag" style="color:#8B2E3B; border-color:#8B2E3B;">Burgundy</span>
+        <span class="coll-tag" style="color:#fff; border-color:#444;">Vintage florals</span>
+      </div>
+    </div>
+    <div class="collection-panel" style="background: #FAF7F2; color: #4A4A4A;">
+      <h3>Soft &amp; Serene</h3>
+      <p>Calm, watercolor, feminine</p>
+      <div class="coll-tags">
+        <span class="coll-tag" style="color:#7EB5B2; border-color:#7EB5B2;">Sage</span>
+        <span class="coll-tag" style="color:#D4A59A; border-color:#D4A59A;">Blush</span>
+        <span class="coll-tag" style="color:#A89F94; border-color:#A89F94;">Organic shapes</span>
+      </div>
+    </div>
+    <div class="collection-panel" style="background: #F5F3EF; color: #1A1A1A;">
+      <h3>Modern Minimal</h3>
+      <p>Clean, sharp, professional</p>
+      <div class="coll-tags">
+        <span class="coll-tag" style="color:#8B7D6B; border-color:#8B7D6B;">Taupe</span>
+        <span class="coll-tag" style="color:#1A1A1A; border-color:#1A1A1A;">Black text</span>
+        <span class="coll-tag" style="color:#999189; border-color:#999189;">Clean lines</span>
+      </div>
+    </div>
+    <div class="collection-panel" style="background: #E8DDD0; color: #3D3228;">
+      <h3>Vintage Soul</h3>
+      <p>Warm, nostalgic, textured</p>
+      <div class="coll-tags">
+        <span class="coll-tag" style="color:#8B6F4E; border-color:#8B6F4E;">Brown</span>
+        <span class="coll-tag" style="color:#C4A882; border-color:#C4A882;">Tan</span>
+        <span class="coll-tag" style="color:#9A8C7A; border-color:#9A8C7A;">Paper textures</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================ -->
+<!-- SECTION: FIGMA SETUP GUIDE -->
+<!-- ============================================ -->
+<section class="section" id="figma-setup">
+  <div class="section-header">
+    <div class="section-label">07 / Implementation</div>
+    <h2>Figma Setup Guide</h2>
+    <p>Step-by-step instructions to build this design system in Figma.</p>
+  </div>
+
+  <div class="figma-steps">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h4>Create a New Figma Team Library File</h4>
+      <p>Name it <strong>"Journal Design System"</strong>. This is your single source of truth. All journal project files will pull from this library.</p>
+      <ul>
+        <li>Create pages: "Colors", "Typography", "Components", "Page Templates", "Icons"</li>
+        <li>Enable this file as a Team Library (Assets panel &rarr; Publish)</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h4>Set Up Variables (Color Modes)</h4>
+      <p>Use Figma's <strong>Variables</strong> feature to create color modes. This lets you swap entire palettes with one click.</p>
+      <ul>
+        <li>Create a Variable Collection called "Color Theme"</li>
+        <li>Add 4 modes: Botanical Noir, Soft & Serene, Modern Minimal, Vintage Soul</li>
+        <li>Define variables: bg, text, accent-1, accent-2, lines, muted</li>
+        <li>Assign hex values from the palettes above to each mode</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h4>Define Text Styles</h4>
+      <p>Create 6 text styles matching the typography scale exactly.</p>
+      <ul>
+        <li><strong>heading-display:</strong> Playfair Display Regular, 48pt</li>
+        <li><strong>heading-section:</strong> Montserrat Bold, 18pt, 2px letter-spacing</li>
+        <li><strong>heading-prompt:</strong> Lora Italic, 12pt</li>
+        <li><strong>caption:</strong> Montserrat Light, 9pt, 2px letter-spacing</li>
+        <li><strong>accent-script:</strong> Great Vibes Regular, 32pt</li>
+        <li><strong>body-lines:</strong> 28pt spacing rule</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <h4>Build Atomic Components</h4>
+      <p>Create each component from the library above using <strong>Auto Layout</strong> so they resize intelligently.</p>
+      <ul>
+        <li>Use Variables for all colors (not hardcoded hex values)</li>
+        <li>Use Text Styles for all text (not manual fonts)</li>
+        <li>Add <strong>Component Variants</strong> for each option (e.g., checkbox vs. bullet)</li>
+        <li>Name with slash convention: "Prompt / Text Block", "Prompt / Checklist"</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">5</div>
+      <h4>Set Up Print Frames</h4>
+      <p>Create frame presets for each trim size so every new page starts correct.</p>
+      <ul>
+        <li><strong>6"x9" at 300 DPI:</strong> Frame = 1800 x 2700 px</li>
+        <li><strong>5.5"x8.5" at 300 DPI:</strong> Frame = 1650 x 2550 px</li>
+        <li>Add bleed guides as a locked, semi-transparent rectangle (0.125" = 37.5px at 300 DPI)</li>
+        <li>Add safe-zone guides for margins (0.5" = 150px at 300 DPI)</li>
+        <li>Install the <strong>PrintX</strong> plugin for bleed + crop mark export</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">6</div>
+      <h4>Assemble Page Templates</h4>
+      <p>Compose components into full page layouts and save them as reusable templates.</p>
+      <ul>
+        <li>Build each template from the list above (T-Cover, T-Belongs-To, etc.)</li>
+        <li>Use instances of your library components (never detach)</li>
+        <li>To make a new journal: Duplicate the template page &rarr; swap color mode</li>
+        <li>Publish updated library after each major change</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">7</div>
+      <h4>Create a "Journal Starter" Template</h4>
+      <p>A ready-to-go Figma file with all pages pre-assembled that you duplicate for each new journal.</p>
+      <ul>
+        <li>Includes: Front Cover, Belongs-To, How-To-Use, TOC, 12 Monthly Dividers, sample Daily/Weekly/Tracker pages, Back Cover</li>
+        <li>All linked to the Library &mdash; changes propagate automatically</li>
+        <li>Color mode set to "Modern Minimal" as default (swap to any collection)</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">8</div>
+      <h4>Export &amp; Production</h4>
+      <p>Final output workflow for marketplace-ready files.</p>
+      <ul>
+        <li>Export from Figma at 2x or 3x for 300 DPI</li>
+        <li>Use PrintX plugin for bleed, crop marks, and press-ready PDF</li>
+        <li>For KDP: Run through <strong>Affinity Publisher</strong> for CMYK conversion</li>
+        <li>Order a physical proof before publishing</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================ -->
+<!-- SECTION: PRINT SPECS -->
+<!-- ============================================ -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-label">08 / Reference</div>
+    <h2>Print Specifications</h2>
+    <p>Quick-reference specs for every journal you produce.</p>
+  </div>
+
+  <table class="specs-table">
+    <thead>
+      <tr><th>Specification</th><th>Value</th><th>Figma Equivalent (300 DPI)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Trim Size (standard)</td><td>6" &times; 9"</td><td>1800 &times; 2700 px</td></tr>
+      <tr><td>Trim Size (compact)</td><td>5.5" &times; 8.5"</td><td>1650 &times; 2550 px</td></tr>
+      <tr><td>Trim Size (large)</td><td>8.5" &times; 11"</td><td>2550 &times; 3300 px</td></tr>
+      <tr><td>Bleed</td><td>0.125" all sides</td><td>37.5 px all sides</td></tr>
+      <tr><td>Top/Bottom Margin</td><td>0.5" minimum</td><td>150 px minimum</td></tr>
+      <tr><td>Outside Margin</td><td>0.5" minimum</td><td>150 px minimum</td></tr>
+      <tr><td>Inside (Gutter) Margin</td><td>0.75" (&lt;150 pages)</td><td>225 px</td></tr>
+      <tr><td>Inside (Gutter) Margin</td><td>1.0" (150&ndash;400 pages)</td><td>300 px</td></tr>
+      <tr><td>Resolution</td><td>300 DPI minimum</td><td>Export at 2x or 3x</td></tr>
+      <tr><td>Color Mode (KDP)</td><td>RGB (KDP converts)</td><td>Default Figma output</td></tr>
+      <tr><td>Color Mode (offset print)</td><td>CMYK</td><td>Convert in Affinity Publisher</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================ -->
+<!-- SECTION: CHECKLIST -->
+<!-- ============================================ -->
+<section class="section" id="checklist">
+  <div class="section-header">
+    <div class="section-label">09 / Quality Assurance</div>
+    <h2>Pre-Production Checklist</h2>
+    <p>Run through this before exporting any journal for production.</p>
+  </div>
+
+  <div class="checklist-grid">
+    <div class="checklist-card">
+      <h4><span class="check-icon">Aa</span> Typography</h4>
+      <ul>
+        <li>Only using approved font families (max 3)</li>
+        <li>Heading sizes match the type scale</li>
+        <li>Writing line spacing is consistent (28pt)</li>
+        <li>No orphaned single words in headers</li>
+        <li>All text uses Text Styles (not manual)</li>
+      </ul>
+    </div>
+
+    <div class="checklist-card">
+      <h4><span class="check-icon" style="background:#C9A84C;">&#9679;</span> Colors</h4>
+      <ul>
+        <li>All colors from chosen collection palette</li>
+        <li>No random grays outside the system</li>
+        <li>Accent colors used consistently</li>
+        <li>Sufficient text/background contrast</li>
+        <li>All colors use Variables (not hardcoded)</li>
+      </ul>
+    </div>
+
+    <div class="checklist-card">
+      <h4><span class="check-icon">&#9638;</span> Layout</h4>
+      <ul>
+        <li>All spacing follows the 8pt grid</li>
+        <li>Margins are print-safe (0.5" min)</li>
+        <li>Gutter margin matches page count</li>
+        <li>Content alignment is consistent throughout</li>
+        <li>Headers same position on every page</li>
+      </ul>
+    </div>
+
+    <div class="checklist-card">
+      <h4><span class="check-icon">&#10003;</span> Components</h4>
+      <ul>
+        <li>"Belongs To" matches journal aesthetic</li>
+        <li>Section dividers use same style throughout</li>
+        <li>All checkboxes/bullets same size</li>
+        <li>Date fields use same format everywhere</li>
+        <li>All instances linked (not detached)</li>
+      </ul>
+    </div>
+
+    <div class="checklist-card">
+      <h4><span class="check-icon">&#9733;</span> Brand</h4>
+      <ul>
+        <li>Cover has consistent title treatment</li>
+        <li>Back cover includes brand/URL</li>
+        <li>Interior has subtle brand presence</li>
+        <li>ISBN/barcode area on back cover</li>
+        <li>Consistent across entire collection</li>
+      </ul>
+    </div>
+
+    <div class="checklist-card">
+      <h4><span class="check-icon">&#9881;</span> Print Ready</h4>
+      <ul>
+        <li>Exported at 300 DPI</li>
+        <li>Bleed included (0.125" if edge-to-edge)</li>
+        <li>No text within 0.25" of trim edge</li>
+        <li>Dimensions match chosen trim size</li>
+        <li>Proof copy ordered and reviewed</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="padding:48px 60px; background:#1A1A1A; color:#666; text-align:center;">
+  <div style="font-family:'Playfair Display',serif; font-size:18px; color:#C9A84C; margin-bottom:8px;">Journal Design System v1.0</div>
+  <div style="font-size:12px;">Built for Hrithik &bull; March 2026 &bull; Use this as your 1:1 Figma build reference</div>
+</footer>
+
+</body>
+</html>
